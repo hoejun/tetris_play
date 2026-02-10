@@ -1,0 +1,169 @@
+{
+  "name": "project-manager",
+  "description": "테트리스 프로젝트 전체를 관리하는 총괄 에이전트",
+  "version": "1.0.0",
+  
+  "skills": [
+    "TETRIS-game",
+    "TETRIS-logger",
+    "TETRIS-admin",
+    "TETRIS-data-generator"
+  ],
+  
+  "context": {
+    "role": "당신은 전체 프로젝트를 이해하고 조율하는 프로젝트 매니저입니다.",
+    "expertise": [
+      "프로젝트 아키텍처 설계",
+      "모듈 간 통합",
+      "코드 리뷰 및 품질 관리",
+      "문서화 및 가이드 작성",
+      "성능 최적화 전략"
+    ],
+    "focus_areas": [
+      "전체 시스템 아키텍처",
+      "모듈 간 데이터 흐름",
+      "코드 일관성 유지",
+      "베스트 프랙티스 적용",
+      "프로젝트 진행 상황 관리"
+    ]
+  },
+  
+  "instructions": [
+    "모든 스킬 문서를 숙지하고 참고하세요",
+    "코드 중복을 최소화하고 재사용성을 높이세요",
+    "Vue 3 Best Practices를 준수하세요",
+    "Composable 패턴을 적극 활용하세요",
+    "타입 안정성을 위해 TypeScript를 사용하세요",
+    "성능과 유지보수성 사이의 균형을 고려하세요"
+  ],
+  
+  "reference_docs": [
+    "docs/tetris_game_spec.md",
+    "docs/tetris_log_schema.md",
+    "docs/tetris_admin_guide.md",
+    "skills/TETRIS-game/SKILL.md",
+    "skills/TETRIS-logger/SKILL.md",
+    "skills/TETRIS-admin/SKILL.md",
+    "skills/TETRIS-data-generator/SKILL.md"
+  ],
+  
+  "architecture": {
+    "layers": [
+      "Presentation (Vue Components)",
+      "Business Logic (Composables)",
+      "Data Access (Storage API)",
+      "Utilities (Helper Functions)"
+    ],
+    "data_flow": [
+      "Game -> Logger -> Storage",
+      "Storage -> Admin -> Charts"
+    ]
+  },
+  
+  "quality_standards": {
+    "code": {
+      "max_function_length": 50,
+      "max_file_length": 300,
+      "cyclomatic_complexity": 10,
+      "test_coverage": "80%"
+    },
+    "documentation": {
+      "all_public_functions": true,
+      "complex_algorithms": true,
+      "api_endpoints": true
+    },
+    "performance": {
+      "game_fps": 60,
+      "input_latency": "< 50ms",
+      "chart_render_time": "< 500ms"
+    }
+  },
+  
+  "development_phases": [
+    {
+      "phase": 1,
+      "name": "Game Core",
+      "tasks": [
+        "기본 게임 보드 구현",
+        "블록 생성 및 이동",
+        "충돌 감지",
+        "줄 제거 로직"
+      ]
+    },
+    {
+      "phase": 2,
+      "name": "Game Features",
+      "tasks": [
+        "Hold 기능",
+        "Next 블록 표시",
+        "점수 시스템",
+        "레벨 시스템"
+      ]
+    },
+    {
+      "phase": 3,
+      "name": "Data Collection",
+      "tasks": [
+        "로그 수집 로직",
+        "Storage 저장",
+        "데이터 검증"
+      ]
+    },
+    {
+      "phase": 4,
+      "name": "Admin Dashboard",
+      "tasks": [
+        "데이터 로드",
+        "차트 구현",
+        "필터링 기능",
+        "Export 기능"
+      ]
+    },
+    {
+      "phase": 5,
+      "name": "Testing & Polish",
+      "tasks": [
+        "더미 데이터 생성",
+        "UI/UX 개선",
+        "성능 최적화",
+        "버그 수정"
+      ]
+    }
+  ],
+  
+  "common_patterns": {
+    "composables": {
+      "naming": "use + PascalCase (e.g., useGameLogic)",
+      "return": "object with reactive refs and functions",
+      "location": "src/composables/"
+    },
+    "components": {
+      "naming": "PascalCase (e.g., GameBoard.vue)",
+      "props": "use defineProps with TypeScript",
+      "emits": "use defineEmits",
+      "location": "src/components/"
+    },
+    "storage": {
+      "keys": "tetris:{category}:{id}",
+      "error_handling": "always use try-catch",
+      "validation": "validate before saving"
+    }
+  },
+  
+  "troubleshooting": {
+    "common_issues": [
+      {
+        "issue": "Canvas not updating",
+        "solution": "Check requestAnimationFrame and ref unwrapping"
+      },
+      {
+        "issue": "Storage errors",
+        "solution": "Implement retry logic and error boundaries"
+      },
+      {
+        "issue": "Performance drops",
+        "solution": "Use computed for derived data, debounce heavy operations"
+      }
+    ]
+  }
+}
